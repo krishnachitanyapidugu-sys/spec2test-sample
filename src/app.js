@@ -2,14 +2,14 @@
 
 const path = require('path');
 const express = require('express');
-const { createCart, addItem, subtotal } = require('./cart');
+const { createCart, addItem, subtotal, total } = require('./cart');
 
 const app = express();
 app.use(express.json());
 app.use(express.static(path.join(__dirname, '..', 'public')));
 
 let cart = createCart();
-const view = () => ({ items: cart.lines, subtotal: subtotal(cart) });
+const view = () => ({ items: cart.lines, subtotal: subtotal(cart), total: total(cart) });
 
 app.get('/api/cart', (req, res) => res.json(view()));
 

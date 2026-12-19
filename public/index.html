@@ -6,7 +6,9 @@
 <button data-id="pen">Add pen</button>
 <button data-id="bag">Add bag</button>
 <ul id="items"></ul>
+<p id="empty">Your cart is empty</p>
 <p>Subtotal: <span id="subtotal">0</span></p>
+<p>Total with GST: <span id="total">0</span></p>
 <script>
   const show = (cart) => {
     document.querySelector('#items').replaceChildren(...cart.items.map((i) => {
@@ -15,6 +17,8 @@
       return li;
     }));
     document.querySelector('#subtotal').textContent = cart.subtotal;
+    document.querySelector('#total').textContent = cart.total;
+    document.querySelector('#empty').hidden = cart.items.length > 0;
   };
   document.querySelectorAll('button').forEach((b) => b.addEventListener('click', async () => {
     const res = await fetch('/api/cart/items', {

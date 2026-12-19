@@ -18,4 +18,9 @@ function addItem(cart, id, qty = 1) {
 
 const subtotal = (cart) => cart.lines.reduce((sum, l) => sum + l.price * l.qty, 0);
 
-module.exports = { PRODUCTS, createCart, addItem, subtotal };
+const GST_RATE = 0.18;
+
+/** Subtotal plus GST, rounded to whole units. */
+const total = (cart) => Math.round(subtotal(cart) * (1 + GST_RATE));
+
+module.exports = { PRODUCTS, createCart, addItem, subtotal, total };
