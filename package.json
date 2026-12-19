@@ -1,0 +1,36 @@
+{
+  "name": "spec2test-sample",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Small store cart for trying Spec2Test.",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "jest",
+    "test:e2e": "playwright test"
+  },
+  "jest": {
+    "testMatch": [
+      "**/tests/**/*.test.js"
+    ],
+    "reporters": [
+      "default",
+      [
+        "jest-junit",
+        {
+          "outputDirectory": "test-results",
+          "outputName": "jest.xml",
+          "titleTemplate": "{title}"
+        }
+      ]
+    ]
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "jest": "^30.5.2",
+    "jest-junit": "^17.0.0",
+    "supertest": "^7.3.2"
+  }
+}

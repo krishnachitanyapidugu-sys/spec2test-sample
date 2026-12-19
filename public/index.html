@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Sample store</title>
+<h1>Your cart</h1>
+<button data-id="pen">Add pen</button>
+<button data-id="bag">Add bag</button>
+<ul id="items"></ul>
+<p>Subtotal: <span id="subtotal">0</span></p>
+<script>
+  const show = (cart) => {
+    document.querySelector('#items').replaceChildren(...cart.items.map((i) => {
+      const li = document.createElement('li');
+      li.textContent = `${i.name} x ${i.qty}`;
+      return li;
+    }));
+    document.querySelector('#subtotal').textContent = cart.subtotal;
+  };
+  document.querySelectorAll('button').forEach((b) => b.addEventListener('click', async () => {
+    const res = await fetch('/api/cart/items', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: b.dataset.id }),
+    });
+    show(await res.json());
+  }));
+  fetch('/api/cart').then((r) => r.json()).then(show);
+</script>
+</html>
