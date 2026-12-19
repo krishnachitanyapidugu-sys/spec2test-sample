@@ -13,8 +13,9 @@ and the merge gate pipeline is already in place.
 
 You need a Jira Cloud site with Rovo where you are an admin, and a Bitbucket Cloud workspace.
 
-1. **Copy this project to Bitbucket:** Create → Repository → **Import repository**, with the URL
-   `https://github.com/krishnachitanyapidugu-sys/spec2test-sample`. All branches come along.
+1. **Copy this project to Bitbucket:** open [Import existing code](https://bitbucket.org/repo/import), paste
+   `https://github.com/krishnachitanyapidugu-sys/spec2test-sample` as the URL, pick a project, name the repository
+   `spec2test-sample` and click **Import repository**. You need both branches: `main` and `feature/cart-gst`.
 2. **Turn on Pipelines:** Repository settings → Pipelines → General → **Enable Pipelines**.
 3. **Install and connect Spec2Test** to the new repository: follow
    [Install](https://github.com/krishnachitanyapidugu-sys/spec2test#install-about-10-minutes), steps 1 and 2.
