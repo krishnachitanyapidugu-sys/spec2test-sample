@@ -15,7 +15,10 @@ You need a Jira Cloud site with Rovo where you are an admin, and a Bitbucket Clo
 
 1. **Copy this project to Bitbucket:** open [Import existing code](https://bitbucket.org/repo/import), paste
    `https://github.com/krishnachitanyapidugu-sys/spec2test-sample` as the URL, pick a project, name the repository
-   `spec2test-sample` and click **Import repository**. You need both branches: `main` and `feature/cart-gst`.
+   `spec2test-sample` and click **Import repository**. Both branches come along.
+
+   **Then set the main branch**, because Bitbucket may pick `feature/cart-gst`: Repository settings →
+   Repository details → **Advanced** → Main branch → `main` → **Save changes**.
 2. **Turn on Pipelines:** Repository settings → Pipelines → General → **Enable Pipelines**.
 3. **Install and connect Spec2Test** to the new repository: follow
    [Install](https://github.com/krishnachitanyapidugu-sys/spec2test#install-about-10-minutes), steps 1 and 2.
@@ -30,8 +33,8 @@ You need a Jira Cloud site with Rovo where you are an admin, and a Bitbucket Clo
    - GET /api/cart returns the total with GST
    - Empty cart shows "Your cart is empty"
    ```
-6. **Open a pull request** from `feature/cart-gst` to `main` with your story's key in the title, for example
-   `SHOP-9 Cart total with GST`. Its check **Spec2Test: acceptance criteria** turns red: 0 of 3 passing.
+6. **Open a pull request** with source `feature/cart-gst` and destination `main`. Start the title with your
+   story's key, for example `SHOP-9 Cart total with GST`. Its check **Spec2Test: acceptance criteria** turns red: 0 of 3 passing.
 7. **Ask the agent:** on the story, open Rovo chat, switch to the **Spec2Test** agent and send
    *"Write the missing acceptance tests for SHOP-9"* (your key). Read the code, reply *"Yes, commit them"* and
    confirm the card.
